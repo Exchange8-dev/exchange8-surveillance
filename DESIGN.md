@@ -206,7 +206,7 @@ sequenceDiagram
     autonumber
     participant SRC as Producer (ops surface)
     participant DB as db exchange8 (schema surveillance)
-    participant ADM as Admin (RFW alerts page)
+    participant ADM as Admin (SDUI alerts page)
 
     SRC->>DB: INSERT surveillance.alert (admin_id NULL = unacked)
     ADM->>DB: SELECT unacked (partial index on admin_id IS NULL)
@@ -331,8 +331,8 @@ evaluates today is `exchange8:surveillance:alert` (tests/policy.rs
 | System (M2M) | Policy hot-reload + stat workloads `exchange8:surveillance-policy` / `surveillance-policy` | `sentin8:bus:consume` / `sentin8:stat:measure` scopes | - |
 | System (M2M) | Audit journal pusher workload `surveillance-audit` | `sentin8:sys:audit:write` scope | - |
 | System (M2M) | TLS host-context resolver workload `exchange8-surveillance-tls` | `sentin8:sys:instances:read` scope (`GET /v1/resolve/hostname`) | - |
-| Admin (RFW) | `/v1/admin/ui/alerts` + `/v1/admin/alerts` (route `alerts`, label `Alerts`, icon `0xe8d2`) | `exchange8:surveillance:read` / role `exchange8:admin` | - |
-| Admin (RFW) | `/v1/admin/ui/cases` + `/v1/admin/cases` (route `cases`, label `Cases`, icon `0xe8a0`) | `exchange8:surveillance:read` / `:write` / role `exchange8:admin` | - |
+| Admin (SDUI) | `/v1/admin/ui/alerts` + `/v1/admin/alerts` (route `alerts`, label `Alerts`, icon `0xe8d2`) | `exchange8:surveillance:read` / role `exchange8:admin` | - |
+| Admin (SDUI) | `/v1/admin/ui/cases` + `/v1/admin/cases` (route `cases`, label `Cases`, icon `0xe8a0`) | `exchange8:surveillance:read` / `:write` / role `exchange8:admin` | - |
 | Admin | Shield policy-admin API (`exchange8:surveillance:policy:read` / `:write`) | role `exchange8:surveillance:admin` | `sentin8:sys:policy` family |
 | Ops | `GET /v1/health`, `/openapi.json` | unauthenticated (health), none | - |
 
@@ -619,7 +619,7 @@ graph TD
 
 ## 10. Open Questions
 
-- The RFW admin pages (`alerts`, `cases`) are registered but their data/UI
+- The SDUI admin pages (`alerts`, `cases`) are registered but their data/UI
   handlers are not mounted in this binary - wiring the admin surface for
   these resources is outstanding.
 - Observation sourcing (the bus consumer that produces `Observation`s from

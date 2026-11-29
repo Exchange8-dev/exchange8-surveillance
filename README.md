@@ -62,7 +62,7 @@ drives:
 | Module | Responsibility |
 |---|---|
 | `surveillance.rs` | The eight `Pattern`s with regulatory severity ranking; the `Observation` event contract; the wash-trade, spoofing and marking-the-close detectors; the `CaseManager` workflow (open/investigating/closed) and severity triage |
-| `registration.rs` | Self-registration: Shield (sentin8-policy) policy set, PG role, admin scopes, error codes, RFW admin pages, M2M DCR grants, SQL init migration |
+| `registration.rs` | Self-registration: Shield (sentin8-policy) policy set, PG role, admin scopes, error codes, SDUI admin pages, M2M DCR grants, SQL init migration |
 
 ```mermaid
 graph TD
@@ -190,7 +190,7 @@ Pure core; concepts, not pasted signatures:
 ## 6. Unresolved Questions / Future Designs
 
 - The HTTP surface today carries health, `/openapi.json` and the Shield
-  policy-admin API; the RFW admin pages declared in registration (`alerts`,
+  policy-admin API; the SDUI admin pages declared in registration (`alerts`,
   `cases`) do not yet have mounted data/UI handlers in this binary.
 - Observation sourcing (the Sentin8:Bus subscription/consumer-group wiring
   that produces `Observation`s from `exchange8:...:trade/order` events),

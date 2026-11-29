@@ -6,7 +6,7 @@
 //! Exchange8:Surveillance core - market-abuse pattern detection.
 //!
 //! Pattern detectors over the trade/order event stream; alerts feed case
-//! management (RFW surface for compliance review). The shell wires the
+//! management (SDUI surface for compliance review). The shell wires the
 //! event consume + Sentin8:Func module execution + alert persistence.
 //!
 //! Design: `services/surveillance/DESIGN.md`.
@@ -102,7 +102,7 @@ pub struct Case {
     pub state: CaseState,
 }
 
-/// Case workflow (RFW surface: compliance review).
+/// Case workflow (SDUI surface: compliance review).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum CaseState {
     Open,

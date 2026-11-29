@@ -36,7 +36,7 @@
 | 6 | Case management | A per-alert workflow (open → investigating → closed) with dismissal recording and monotonic case identifiers |
 | 7 | Evidence capture | Each alert embeds the supporting observations so the case file is self-contained for review |
 | 8 | Operational alert queue | Unacknowledged ops alerts with an acknowledgement (admin + time) trail |
-| 9 | Admin surfaces | Two RFW admin pages (alerts, cases) registered with the platform admin shell |
+| 9 | Admin surfaces | Two SDUI admin pages (alerts, cases) registered with the platform admin shell |
 | 10 | Audit & events | Every state change journaled and relayed to Sentin8:Bus (outbox producer) and the platform audit ingest |
 
 **What the service does NOT own (business boundary)**
@@ -195,7 +195,7 @@
 ## 10. Open Business Questions
 
 - The compliance-desk workflow is designed but its admin data/UI handlers
-  are not mounted yet - the RFW `alerts` and `cases` pages exist as
+  are not mounted yet - the SDUI `alerts` and `cases` pages exist as
   registrations only.
 - The observation wiring from the exchange's trade/order events to detector
   input (consumer-group topology and the duplicate-alert day-bucket dedupe
