@@ -1,6 +1,5 @@
 # Exchange8:Surveillance
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](../../LICENSE)
-[![Built with Rust](https://img.shields.io/badge/Built%20with-Rust-orange.svg)](https://www.rust-lang.org/)
 [![Docs](https://img.shields.io/badge/docs/read-3aa757.svg)](https://exchange8.dev/docs/services/surveillance)
 [![Website](https://img.shields.io/badge/website-exchange8.dev-1a73e8.svg)](https://exchange8.dev)
 ## 1. Summary
@@ -13,11 +12,11 @@ layering, momentum ignition, insider-like trading, front-running, marking the
 close, excessive crossing) as pure, deterministic detectors over a normalized
 observation stream, plus the case-management workflow (open → investigating →
 closed) that compliance staff drive from the admin surface, and the
-unacknowledged operational-alert queue for the venue's alert log. It is a Rust
-axum binary built on the platform `sentin8::shell` crate (Sentin8 Shell):
+unacknowledged operational-alert queue for the venue's alert log. It is an
+HTTP binary built on the platform `sentin8::shell` crate (Sentin8 Shell):
 graceful drain.
 
-The detection core is a pure Rust library (`services/surveillance/src/surveillance.rs`):
+The detection core is an in-process library (`services/surveillance/src/surveillance.rs`):
 no clock, no I/O, no database dependency on the observation path. The shell
 wires persistence via the platform planes - a local `surveillance.outbox`
 relayed to Sentin8:Bus, an `surveillance.audit_journal` pushed to Sentin8:Sys,
